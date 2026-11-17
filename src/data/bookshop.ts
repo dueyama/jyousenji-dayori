@@ -44,8 +44,11 @@ export interface BookshopCatalog {
   updatedAt: string;
   caption: string;
   stockById: Record<string, number>;
+  stockNote?: string;
+  assortmentSourceId?: string;
   eventNumber?: number;
   cumulativeSoldTotal?: number;
+  cumulativeSoldAsOf?: string;
   cumulativeSoldById?: Record<string, number>;
   newArrivalIds: string[];
 }
@@ -286,8 +289,67 @@ export const bookshopBooks: BookshopBook[] = [
 
 export const bookshopCatalogs: BookshopCatalog[] = [
   {
-    id: "2026-autumn-houza",
+    id: "2026-buppu-houonkou",
     status: "current",
+    eventId: "2026-11-27-saizu-buppu-houonkou",
+    eventTitle: "西津仏婦報恩講",
+    eventStartAt: "2026-11-28T13:30:00+09:00",
+    eventSectionLabel: "次回のお寺本や",
+    eventHeading: "西津仏婦報恩講で開きます",
+    eventButtonLabel: "西津仏婦報恩講の予定を見る",
+    updatedAt: "2026-11-17",
+    caption: "2026年11月28日の西津仏婦報恩講で販売予定の本",
+    assortmentSourceId: "2026-autumn-houza",
+    // 利用者確認: 売れた分を補充し、前回と同じ品揃え・冊数にする予定。
+    stockNote: "前回の秋法座と同じ品揃え・冊数に補充してご用意する予定です。",
+    stockById: {
+      "shinran-shonin-no-shogai": 1,
+      "emonogatari-shoshinge": 2,
+      "emonogatari-shoshinge-2": 2,
+      "manga-shoshinge-jo": 2,
+      "manga-shoshinge-ge": 2,
+      "shoshin-nembutsu-monogatari": 2,
+      "monto-monoshiricho-jo": 2,
+      "monto-monoshiricho-ge": 2,
+      "shinran-ga-michibiku-tannisho": 1,
+      "yankee-to-jushoku": 2,
+      "jigoku-to-gokuraku": 2,
+      "tanuki-no-tenarai": 2,
+      "umi-no-shogakko": 1,
+      "heiwa-to-senso": 1,
+      "ojiichan-no-gokuraku-gokuraku": 2,
+      "ehon-gohan-no-kokoro": 2,
+      "e-de-yomu-kanmuryojukyo": 2,
+      "akirameru-yuki": 1,
+      "bukkyo-hyakunin-isshu": 2,
+      "okaasan-okawari-arimasenka": 2,
+      "shiroki-renge-no-hiraku-toki": 2,
+    },
+    eventNumber: 5,
+    cumulativeSoldTotal: 29,
+    cumulativeSoldAsOf: "2026-08-08",
+    cumulativeSoldById: {
+      "shinran-shonin-no-shogai": 3,
+      "emonogatari-shoshinge": 3,
+      "emonogatari-shoshinge-2": 2,
+      "manga-shoshinge-jo": 3,
+      "manga-shoshinge-ge": 1,
+      "shoshin-nembutsu-monogatari": 2,
+      "monto-monoshiricho-jo": 2,
+      "monto-monoshiricho-ge": 1,
+      "shinran-ga-michibiku-tannisho": 2,
+      "yankee-to-jushoku": 1,
+      "jigoku-to-gokuraku": 3,
+      "umi-no-shogakko": 1,
+      "heiwa-to-senso": 1,
+      "ojiichan-no-gokuraku-gokuraku": 2,
+      "akirameru-yuki": 1,
+    },
+    newArrivalIds: [],
+  },
+  {
+    id: "2026-autumn-houza",
+    status: "ended",
     eventId: "2026-10-17-autumn-houza",
     eventTitle: "秋法座",
     eventStartAt: "2026-10-17T13:30:00+09:00",

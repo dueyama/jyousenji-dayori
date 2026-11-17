@@ -90,24 +90,36 @@ const catalogPath = (item: BookshopCatalog) =>
         </h2>
       </div>
       <p>
-        在庫更新: <time datetime={catalog.updatedAt}
-          >{formatDate(catalog.updatedAt)}</time
+        {catalog.stockNote ? "販売予定更新" : "在庫更新"}: <time
+          datetime={catalog.updatedAt}>{formatDate(catalog.updatedAt)}</time
         >
       </p>
     </div>
+
+    {
+      catalog.stockNote && (
+        <p class="bookshop-stock-note">{catalog.stockNote}</p>
+      )
+    }
 
     {
       catalog.eventNumber && cumulativeSoldTotal > 0 && (
         <p class="bookshop-sales-summary">
           <strong>今回で{catalog.eventNumber}回目</strong>
           <span class="bookshop-sales-summary__count">
-            これまでに{cumulativeSoldTotal}冊ご購入いただきました！
+            {catalog.cumulativeSoldAsOf
+              ? `確認済みの販売記録：${cumulativeSoldTotal}冊`
+              : `これまでに${cumulativeSoldTotal}冊ご購入いただきました！`}
           </span>
           <span class="bookshop-sales-summary__legend">
             <span class="bookshop-sold-badge" aria-hidden="true">
               3
             </span>
-            <span>丸数字は、これまでにご購入いただいた冊数です。</span>
+            <span>
+              {catalog.cumulativeSoldAsOf
+                ? `丸数字は${formatDate(catalog.cumulativeSoldAsOf)}までのご購入冊数です。秋法座の販売実績は未反映です。`
+                : "丸数字は、これまでにご購入いただいた冊数です。"}
+            </span>
           </span>
         </p>
       )
@@ -144,8 +156,8 @@ const catalogPath = (item: BookshopCatalog) =>
                     {book.cumulativeSold > 0 && (
                       <span
                         class="bookshop-sold-badge"
-                        aria-label={`これまでに${book.cumulativeSold}冊ご購入いただきました`}
-                        title={`これまでに${book.cumulativeSold}冊ご購入いただきました`}
+                        aria-label={`${catalog.cumulativeSoldAsOf ? `${formatDate(catalog.cumulativeSoldAsOf)}までに` : "これまでに"}${book.cumulativeSold}冊ご購入いただきました`}
+                        title={`${catalog.cumulativeSoldAsOf ? `${formatDate(catalog.cumulativeSoldAsOf)}までに` : "これまでに"}${book.cumulativeSold}冊ご購入いただきました`}
                       >
                         {book.cumulativeSold}
                       </span>
@@ -215,9 +227,11 @@ const catalogPath = (item: BookshopCatalog) =>
     </div>
 
     <p class="bookshop-stock-note">
-      在庫冊数は{
-        formatDate(catalog.updatedAt)
-      }時点です。本の数には限りがあり、当日の状況により変更になる場合があります。
+      {
+        catalog.stockNote
+          ? `${catalog.stockNote}本の数には限りがあり、当日の状況により変更になる場合があります。`
+          : `在庫冊数は${formatDate(catalog.updatedAt)}時点です。本の数には限りがあり、当日の状況により変更になる場合があります。`
+      }
       表紙画像と書誌情報は、確認できた各書籍の商品案内を参照しています。
     </p>
   </section>

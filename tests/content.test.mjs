@@ -224,7 +224,7 @@ test("bookshop public name is お寺本や", async () => {
   assert.match(bookshopPage, />お寺本や<\/h1>/);
 });
 
-test("bookshop keeps autumn current and bon catalog history", async () => {
+test("bookshop keeps buppu current and autumn and bon catalog history", async () => {
   const data = await readFile(path.join(root, "src/data/bookshop.ts"), "utf8");
   const bonNotice = await readFile(
     path.join(root, "src/content/notices/2026-07-19-bon-houza-bookshop.md"),
@@ -238,7 +238,7 @@ test("bookshop keeps autumn current and bon catalog history", async () => {
   assert.match(data, /id: "2026-autumn-houza"[\s\S]+id: "2026-bon-houza"/);
   assert.match(
     data,
-    /id: "2026-autumn-houza",\s+status: "current"[\s\S]+id: "2026-bon-houza",\s+status: "ended"/,
+    /id: "2026-buppu-houonkou",\s+status: "current"[\s\S]+id: "2026-autumn-houza",\s+status: "ended"[\s\S]+id: "2026-bon-houza",\s+status: "ended"/,
   );
   assert.match(
     await readFile(
@@ -255,7 +255,7 @@ test("bookshop keeps autumn current and bon catalog history", async () => {
   assert.match(autumnNotice, /bookshop\/2026-autumn-houza\//);
 });
 
-test("bookshop shows cumulative sales only on the current fourth catalog", async () => {
+test("bookshop preserves the fourth catalog sales record", async () => {
   const data = await readFile(path.join(root, "src/data/bookshop.ts"), "utf8");
   const page = await readFile(
     path.join(root, "src/components/BookshopCatalogPage.astro"),
