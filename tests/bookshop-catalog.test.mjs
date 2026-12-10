@@ -26,12 +26,15 @@ async function loadCatalogs() {
 
 test("fifth catalog restocks the approved autumn quantities without inventing sales", async () => {
   const data = await loadCatalogs();
-  const current = data.currentBookshopCatalog;
+  const current = data.bookshopCatalogs.find(
+    (c) => c.id === "2026-buppu-houonkou",
+  );
   const autumn = data.bookshopCatalogs.find(
     (c) => c.id === "2026-autumn-houza",
   );
   const bon = data.bookshopCatalogs.find((c) => c.id === "2026-bon-houza");
   assert.equal(current.id, "2026-buppu-houonkou");
+  assert.equal(current.status, "ended");
   assert.equal(current.eventNumber, 5);
   assert.equal(current.eventId, "2026-11-27-saizu-buppu-houonkou");
   assert.equal(current.eventStartAt, "2026-11-28T13:30:00+09:00");
@@ -61,6 +64,81 @@ test("fifth catalog restocks the approved autumn quantities without inventing sa
   );
   assert.equal(data.getBookshopCatalogBooks(bon).length, 18);
   assert.equal(data.specialSalePriceYen(1984), 1900);
+});
+
+test("Goshoki catalog resets stock and sales to the January selection", async () => {
+  const data = await loadCatalogs();
+  const catalog = data.currentBookshopCatalog;
+  const books = data.getBookshopCatalogBooks(catalog);
+  const event = await readFile(
+    new URL(
+      "../src/content/events/2027-01-15-goshoki-houonkou.md",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  assert.equal(catalog.id, "2027-goshoki-houonkou");
+  assert.equal(catalog.status, "current");
+  assert.equal(catalog.eventId, "2027-01-15-goshoki-houonkou");
+  assert.ok(event.includes(`startAt: "${catalog.eventStartAt}"`));
+  assert.ok(event.includes(`endAt: "${catalog.eventEndAt}"`));
+  assert.match(event, /\.\.\/\.\.\/bookshop\/2027-goshoki-houonkou\//);
+  assert.equal(catalog.stockUnit, "点");
+  assert.equal(books.length, 15);
+  assert.equal(data.getBookshopStockTotal(catalog), 30);
+  assert.ok(
+    books.every(
+      (book) =>
+        book.stock === 2 &&
+        book.coverImage &&
+        book.cumulativeSold === 0 &&
+        !book.newArrival,
+    ),
+  );
+  assert.equal(catalog.cumulativeSoldTotal, undefined);
+  assert.equal(catalog.eventNumber, undefined);
+  assert.deepEqual(
+    books.map((book) => book.productUrl.split("/").at(-1)),
+    [
+      "b523922.html",
+      "b523923.html",
+      "b523924.html",
+      "b523533.html",
+      "b523534.html",
+      "b680645.html",
+      "b623821.html",
+      "b523811.html",
+      "b524056.html",
+      "b586984.html",
+      "b605221.html",
+      "b623840.html",
+      "b532007.html",
+      "b590675.html",
+      "b588932.html",
+    ],
+  );
+  const postcards = books.find((book) => book.id === "okagesama-postcards");
+  assert.equal(postcards.genre, "絵はがき");
+  assert.equal(data.specialSalePriceYen(postcards.regularPriceYen), 300);
+});
+
+test("Goshoki notice links to its fixed catalog and previews the current selection", async () => {
+  const id = "2026-12-10-goshoki-houonkou-bookshop";
+  const notice = await readFile(
+    new URL(`../src/content/notices/${id}.md`, import.meta.url),
+    "utf8",
+  );
+  assert.match(notice, /\.\.\/\.\.\/bookshop\/2027-goshoki-houonkou\//);
+  const message = await buildNotificationMessage(id, {
+    PUBLIC_SITE_URL: "https://dueyama.github.io",
+    PUBLIC_BASE_PATH: "/jyousenji-dayori/",
+  });
+  assert.match(message.title, /御正忌報恩講.*お寺本や/);
+  assert.match(message.body, /15種類・30点/);
+  assert.equal(
+    message.url,
+    `https://dueyama.github.io/jyousenji-dayori/notices/${id}/`,
+  );
 });
 
 test("empty stock and absent entries are not included in the catalog", async () => {

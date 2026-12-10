@@ -36,7 +36,7 @@ test("buppu speaker announcement preserves the event URL and confirmed schedule"
       /〒|\b\d{3}-\d{4}\b|\b0\d{1,4}-\d{1,4}-\d{3,4}\b/,
     );
   }
-  assert.equal(notice.data.archived, false);
+  assert.equal(notice.data.archived, true);
   assert.match(
     notice.body,
     /\.\.\/\.\.\/events\/2026-11-27-saizu-buppu-houonkou\//,

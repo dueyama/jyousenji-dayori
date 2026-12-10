@@ -22,6 +22,8 @@ const { catalog, canonicalPath } = Astro.props;
 const books = getBookshopCatalogBooks(catalog);
 const stockTotal = getBookshopStockTotal(catalog);
 const cumulativeSoldTotal = catalog.cumulativeSoldTotal ?? 0;
+const stockUnit = catalog.stockUnit ?? "冊";
+const stockLabel = catalog.stockUnit ? "販売予定数" : "在庫冊数";
 const yen = new Intl.NumberFormat("ja-JP");
 const eventUrl = withBasePath(`/events/${catalog.eventId}/`);
 const catalogPath = (item: BookshopCatalog) =>
@@ -57,9 +59,27 @@ const catalogPath = (item: BookshopCatalog) =>
       <p class="bookshop-eyebrow">{catalog.eventSectionLabel}</p>
       <h2 id="bookshop-next-title">{catalog.eventHeading}</h2>
       <p>
-        <time datetime={catalog.eventStartAt}
-          >{formatDateTime(catalog.eventStartAt)}</time
-        >から
+        {
+          catalog.eventEndAt ? (
+            <>
+              法座の日程：
+              <time datetime={catalog.eventStartAt}>
+                {formatDate(catalog.eventStartAt)}
+              </time>
+              〜
+              <time datetime={catalog.eventEndAt}>
+                {formatDate(catalog.eventEndAt)}
+              </time>
+            </>
+          ) : (
+            <>
+              <time datetime={catalog.eventStartAt}>
+                {formatDateTime(catalog.eventStartAt)}
+              </time>
+              から
+            </>
+          )
+        }
       </p>
     </div>
     <a class="button" href={eventUrl}>
@@ -84,9 +104,11 @@ const catalogPath = (item: BookshopCatalog) =>
   <section class="bookshop-catalog" aria-labelledby="bookshop-catalog-title">
     <div class="bookshop-catalog__heading">
       <div>
-        <p class="bookshop-eyebrow">今回並ぶ本</p>
+        <p class="bookshop-eyebrow">
+          {catalog.stockUnit ? "今回並ぶ本と絵はがき" : "今回並ぶ本"}
+        </p>
         <h2 id="bookshop-catalog-title">
-          全{books.length}種類・{stockTotal}冊
+          全{books.length}種類・{stockTotal}{stockUnit}
         </h2>
       </div>
       <p>
@@ -142,7 +164,7 @@ const catalogPath = (item: BookshopCatalog) =>
             <th scope="col">本・著者</th>
             <th scope="col">出版社</th>
             <th scope="col">特別販売価格</th>
-            <th scope="col">在庫冊数</th>
+            <th scope="col">{stockLabel}</th>
             <th scope="col">どんな本</th>
           </tr>
         </thead>
@@ -213,8 +235,11 @@ const catalogPath = (item: BookshopCatalog) =>
                   </strong>
                   <small>税込価格 {yen.format(book.regularPriceYen)}円</small>
                 </td>
-                <td class="bookshop-stock" data-label="在庫冊数">
-                  <strong>{book.stock}冊</strong>
+                <td class="bookshop-stock" data-label={stockLabel}>
+                  <strong>
+                    {book.stock}
+                    {stockUnit}
+                  </strong>
                 </td>
                 <td data-label="どんな本">
                   <span>{book.summary}</span>
@@ -229,7 +254,7 @@ const catalogPath = (item: BookshopCatalog) =>
     <p class="bookshop-stock-note">
       {
         catalog.stockNote
-          ? `${catalog.stockNote}本の数には限りがあり、当日の状況により変更になる場合があります。`
+          ? "数には限りがあり、当日の状況により変更になる場合があります。"
           : `在庫冊数は${formatDate(catalog.updatedAt)}時点です。本の数には限りがあり、当日の状況により変更になる場合があります。`
       }
       表紙画像と書誌情報は、確認できた各書籍の商品案内を参照しています。
@@ -250,9 +275,19 @@ const catalogPath = (item: BookshopCatalog) =>
               aria-current={item.id === catalog.id ? "page" : undefined}
             >
               <span>{`${item.eventTitle}${item.status === "ended" ? "（終了）" : ""}`}</span>
-              <time datetime={item.eventStartAt}>
-                {formatDate(item.eventStartAt)}
-              </time>
+              <span>
+                <time datetime={item.eventStartAt}>
+                  {formatDate(item.eventStartAt)}
+                </time>
+                {item.eventEndAt && (
+                  <>
+                    〜<wbr />
+                    <time datetime={item.eventEndAt}>
+                      {formatDate(item.eventEndAt)}
+                    </time>
+                  </>
+                )}
+              </span>
             </a>
           </li>
         ))

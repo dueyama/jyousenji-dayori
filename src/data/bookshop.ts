@@ -19,6 +19,16 @@ import shirokiRengeNoHirakuTokiCover from "../assets/books/shiroki-renge-no-hira
 import tanukiNoTenaraiCover from "../assets/books/tanuki-no-tenarai.jpg";
 import umiNoShogakkoCover from "../assets/books/umi-no-shogakko.jpg";
 import yankeeToJushokuCover from "../assets/books/yankee-to-jushoku.jpg";
+import bukkyoShokubutsuZukanCover from "../assets/books/bukkyo-shokubutsu-zukan.jpg";
+import ikimonoToBukkyoCover from "../assets/books/ikimono-to-bukkyo.jpg";
+import inochiKagayaku365Cover from "../assets/books/inochi-kagayaku-365.jpg";
+import jakuchoAisaretaHibiCover from "../assets/books/jakucho-aisareta-hibi.jpg";
+import kokoroNoNurieCover from "../assets/books/kokoro-no-nurie.jpg";
+import kokoroNoTeashiCover from "../assets/books/kokoro-no-teashi.jpg";
+import okagesamaPostcardsCover from "../assets/books/okagesama-postcards.jpg";
+import shinranShoninGoedenCover from "../assets/books/shinran-shonin-goeden.jpg";
+import shojinGohanCover from "../assets/books/shojin-gohan.jpg";
+import shoshingeMonoshirichoCover from "../assets/books/shoshinge-monoshiricho.jpg";
 
 export interface BookshopBook {
   id: string;
@@ -38,12 +48,14 @@ export interface BookshopCatalog {
   eventId: string;
   eventTitle: string;
   eventStartAt: string;
+  eventEndAt?: string;
   eventSectionLabel: string;
   eventHeading: string;
   eventButtonLabel: string;
   updatedAt: string;
   caption: string;
   stockById: Record<string, number>;
+  stockUnit?: "点";
   stockNote?: string;
   assortmentSourceId?: string;
   eventNumber?: number;
@@ -285,18 +297,161 @@ export const bookshopBooks: BookshopBook[] = [
     summary: "大学生に向けて、仏教の教えをやさしく語る法話集です。",
     productUrl: "https://j-soken.jp/read/8945",
   },
+  {
+    id: "shoshinge-monoshiricho",
+    coverImage: shoshingeMonoshirichoCover,
+    genre: "実用",
+    title: "正信偈もの知り帳",
+    authors: "野々村 智剣 著・仏教文化研究会 編",
+    publisher: "法藏館",
+    regularPriceYen: 935,
+    summary: "身近なお勤め、正信偈の疑問に答える入門書です。",
+    productUrl: "https://pub.hozokan.co.jp/book/b523924.html",
+  },
+  {
+    id: "jakucho-aisareta-hibi",
+    coverImage: jakuchoAisaretaHibiCover,
+    genre: "エッセイ",
+    title: "寂聴 愛された日々",
+    authors: "岡田 匠 著",
+    publisher: "法藏館",
+    regularPriceYen: 2200,
+    summary: "瀬戸内寂聴とゆかりのある人たちが、その素顔を語ります。",
+    productUrl: "https://pub.hozokan.co.jp/book/b680645.html",
+  },
+  {
+    id: "ikimono-to-bukkyo",
+    coverImage: ikimonoToBukkyoCover,
+    genre: "エッセイ",
+    title: "生きものたちと仏教のはなし",
+    authors: "華園 真慶 著",
+    publisher: "法藏館",
+    regularPriceYen: 1430,
+    summary: "獣医学を学んだ僧侶が、生きもののいのちを仏教から考えます。",
+    productUrl: "https://pub.hozokan.co.jp/book/b623821.html",
+  },
+  {
+    id: "shinran-shonin-goeden",
+    coverImage: shinranShoninGoedenCover,
+    genre: "親鸞",
+    title: "親鸞聖人 御絵伝",
+    authors: "福田 正朗 編著",
+    publisher: "法藏館",
+    regularPriceYen: 550,
+    summary: "報恩講に掲げる御絵伝を、カラーの図版で読み解く冊子です。",
+    productUrl: "https://pub.hozokan.co.jp/book/b523811.html",
+  },
+  {
+    id: "okagesama-postcards",
+    coverImage: okagesamaPostcardsCover,
+    genre: "絵はがき",
+    title: "おかげさま",
+    authors: "吉田 ゆずる 絵・ことば",
+    publisher: "法藏館",
+    regularPriceYen: 385,
+    summary: "やさしい絵と言葉を添えた、12枚入りの絵はがきセットです。",
+    productUrl: "https://pub.hozokan.co.jp/book/b524056.html",
+  },
+  {
+    id: "kokoro-no-nurie",
+    coverImage: kokoroNoNurieCover,
+    genre: "塗り絵",
+    title: "京の宮絵師 安川如風の描く こころのぬりえ",
+    authors: "安川 如風 著",
+    publisher: "法藏館",
+    regularPriceYen: 1430,
+    summary: "天人や花鳥を描いた、切り離して楽しめる塗り絵です。",
+    productUrl: "https://pub.hozokan.co.jp/book/b586984.html",
+  },
+  {
+    id: "shojin-gohan",
+    coverImage: shojinGohanCover,
+    genre: "実用",
+    title: "精進ごはん おうちでできるレシピ108",
+    authors: "森 かおる 著",
+    publisher: "東本願寺出版",
+    regularPriceYen: 1430,
+    summary: "野菜や豆腐、乾物を使った家庭向けの精進料理108品を紹介します。",
+    productUrl: "https://pub.hozokan.co.jp/book/b605221.html",
+  },
+  {
+    id: "bukkyo-shokubutsu-zukan",
+    coverImage: bukkyoShokubutsuZukanCover,
+    genre: "図鑑",
+    title: "仏教ゆかりの植物図鑑",
+    authors: "松下 俊英 文・大島 加奈子 絵",
+    publisher: "東本願寺出版",
+    regularPriceYen: 1210,
+    summary: "仏典に登場する植物を、釈尊の生涯と色彩豊かな絵でたどります。",
+    productUrl: "https://pub.hozokan.co.jp/book/b623840.html",
+  },
+  {
+    id: "inochi-kagayaku-365",
+    coverImage: inochiKagayaku365Cover,
+    genre: "エッセイ",
+    title: "いのち輝く365日",
+    authors: "川村 妙慶 著",
+    publisher: "国書刊行会",
+    regularPriceYen: 1540,
+    summary: "季節を感じながら一日一つ、暮らしのヒントになる言葉を読めます。",
+    productUrl: "https://pub.hozokan.co.jp/book/b532007.html",
+  },
+  {
+    id: "kokoro-no-teashi",
+    coverImage: kokoroNoTeashiCover,
+    genre: "エッセイ",
+    title: "中村久子自伝 こころの手足 普及版",
+    authors: "中村 久子 著",
+    publisher: "春秋社",
+    regularPriceYen: 1430,
+    summary: "幼くして手足を失った著者が、自らの歩みをつづった自伝です。",
+    productUrl: "https://pub.hozokan.co.jp/book/b588932.html",
+  },
 ];
 
 export const bookshopCatalogs: BookshopCatalog[] = [
   {
-    id: "2026-buppu-houonkou",
+    id: "2027-goshoki-houonkou",
     status: "current",
+    eventId: "2027-01-15-goshoki-houonkou",
+    eventTitle: "御正忌報恩講",
+    eventStartAt: "2027-01-15T00:00:00+09:00",
+    eventEndAt: "2027-01-16T23:59:00+09:00",
+    eventSectionLabel: "次回のお寺本や",
+    eventHeading: "御正忌報恩講で開きます",
+    eventButtonLabel: "御正忌報恩講の予定を見る",
+    updatedAt: "2026-12-10",
+    caption: "2027年1月の御正忌報恩講で販売予定の本と絵はがき",
+    stockUnit: "点",
+    stockNote: "御正忌報恩講に合わせ、新しい品揃えでご用意します。",
+    stockById: {
+      "monto-monoshiricho-jo": 2,
+      "monto-monoshiricho-ge": 2,
+      "shoshinge-monoshiricho": 2,
+      "manga-shoshinge-jo": 2,
+      "manga-shoshinge-ge": 2,
+      "jakucho-aisareta-hibi": 2,
+      "ikimono-to-bukkyo": 2,
+      "shinran-shonin-goeden": 2,
+      "okagesama-postcards": 2,
+      "kokoro-no-nurie": 2,
+      "shojin-gohan": 2,
+      "bukkyo-shokubutsu-zukan": 2,
+      "inochi-kagayaku-365": 2,
+      "jigoku-to-gokuraku": 2,
+      "kokoro-no-teashi": 2,
+    },
+    newArrivalIds: [],
+  },
+  {
+    id: "2026-buppu-houonkou",
+    status: "ended",
     eventId: "2026-11-27-saizu-buppu-houonkou",
     eventTitle: "西津仏婦報恩講",
     eventStartAt: "2026-11-28T13:30:00+09:00",
-    eventSectionLabel: "次回のお寺本や",
-    eventHeading: "西津仏婦報恩講で開きます",
-    eventButtonLabel: "西津仏婦報恩講の予定を見る",
+    eventSectionLabel: "これまでのお寺本や",
+    eventHeading: "西津仏婦報恩講で開きました",
+    eventButtonLabel: "西津仏婦報恩講の記録を見る",
     updatedAt: "2026-11-17",
     caption: "2026年11月28日の西津仏婦報恩講で販売予定の本",
     assortmentSourceId: "2026-autumn-houza",
@@ -448,16 +603,22 @@ export const bookshopCatalogs: BookshopCatalog[] = [
 
 export const currentBookshopCatalog = bookshopCatalogs[0];
 
+const booksById = new Map(bookshopBooks.map((book) => [book.id, book]));
+
 export function getBookshopCatalogBooks(catalog: BookshopCatalog) {
   const newArrivalIds = new Set(catalog.newArrivalIds);
-  return bookshopBooks
-    .filter((book) => (catalog.stockById[book.id] ?? 0) > 0)
-    .map((book) => ({
-      ...book,
-      newArrival: newArrivalIds.has(book.id),
-      stock: catalog.stockById[book.id],
-      cumulativeSold: catalog.cumulativeSoldById?.[book.id] ?? 0,
-    }));
+  return Object.entries(catalog.stockById).flatMap(([id, stock]) => {
+    const book = booksById.get(id);
+    if (!book || stock <= 0) return [];
+    return [
+      {
+        ...book,
+        newArrival: newArrivalIds.has(book.id),
+        stock,
+        cumulativeSold: catalog.cumulativeSoldById?.[book.id] ?? 0,
+      },
+    ];
+  });
 }
 
 export function getBookshopStockTotal(catalog: BookshopCatalog): number {

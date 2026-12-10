@@ -83,6 +83,8 @@ test("archived notices leave the home page and remain in the notice log", async 
     "src/content/notices/2026-07-19-bon-houza-bookshop.md",
     "src/content/notices/2026-08-28-autumn-houza-bookshop.md",
     "src/content/notices/2026-09-01-autumn-houza-speakers.md",
+    "src/content/notices/2026-10-15-saizu-buppu-houonkou-speakers.md",
+    "src/content/notices/2026-11-17-buppu-houonkou-bookshop.md",
   ];
 
   assert.match(homePage, /!data\.draft && !data\.archived/);
@@ -224,7 +226,7 @@ test("bookshop public name is お寺本や", async () => {
   assert.match(bookshopPage, />お寺本や<\/h1>/);
 });
 
-test("bookshop keeps buppu current and autumn and bon catalog history", async () => {
+test("bookshop keeps Goshoki current and preserves the 2026 catalogs", async () => {
   const data = await readFile(path.join(root, "src/data/bookshop.ts"), "utf8");
   const bonNotice = await readFile(
     path.join(root, "src/content/notices/2026-07-19-bon-houza-bookshop.md"),
@@ -238,7 +240,7 @@ test("bookshop keeps buppu current and autumn and bon catalog history", async ()
   assert.match(data, /id: "2026-autumn-houza"[\s\S]+id: "2026-bon-houza"/);
   assert.match(
     data,
-    /id: "2026-buppu-houonkou",\s+status: "current"[\s\S]+id: "2026-autumn-houza",\s+status: "ended"[\s\S]+id: "2026-bon-houza",\s+status: "ended"/,
+    /id: "2027-goshoki-houonkou",\s+status: "current"[\s\S]+id: "2026-buppu-houonkou",\s+status: "ended"[\s\S]+id: "2026-autumn-houza",\s+status: "ended"[\s\S]+id: "2026-bon-houza",\s+status: "ended"/,
   );
   assert.match(
     await readFile(
