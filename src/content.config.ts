@@ -46,6 +46,10 @@ const events = defineCollection({
         startAt: jstDateTime,
         endAt: jstDateTime,
         allDay: z.boolean(),
+        dailyStartTime: z
+          .string()
+          .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+          .optional(),
         location: z.string().trim().min(1),
         status: z.enum(["scheduled", "cancelled", "postponed"]),
         heroImage: image().nullable().optional(),

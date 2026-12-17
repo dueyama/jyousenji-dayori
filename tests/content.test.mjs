@@ -17,6 +17,27 @@ import { parseArgs as parseNotificationSendArgs } from "../scripts/notification-
 
 const root = process.cwd();
 
+test("year-end notices preserve the bell time and both daily services", async () => {
+  const read = (collection, id) =>
+    readMarkdownEntry(
+      path.join(root, "src/content", collection, id + ".md"),
+      collection,
+      root,
+    );
+  const bell = await read("notices", "2026-12-17-joya-no-kane");
+  assert.match(bell.data.summary, /12月31日（木）午後11時24分20秒/);
+  const notice = await read("notices", "2026-12-17-goshoki-houonkou");
+  const event = await read("events", "2027-01-15-goshoki-houonkou");
+  assert.match(
+    notice.data.summary,
+    /1月15日（金）・16日（土）の両日、午後1時半/,
+  );
+  assert.ok(notice.body.includes("../../events/" + event.data.id + "/"));
+  assert.equal(event.data.dailyStartTime, "13:30");
+  assert.match(event.data.summary, /両日とも午後1時半/);
+  assert.match(buildGoogleCalendarEvent(event).description, /午後1時半/);
+});
+
 test("content validation passes", () => {
   const result = spawnSync(process.execPath, ["scripts/validate-content.mjs"], {
     cwd: root,

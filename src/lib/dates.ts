@@ -28,6 +28,7 @@ export function formatEventSchedule(data: {
   startAt: string;
   endAt: string;
   allDay: boolean;
+  dailyStartTime?: string;
 }): string {
   if (!data.allDay) {
     return formatDateTime(data.startAt);
@@ -38,7 +39,8 @@ export function formatEventSchedule(data: {
   if (data.startAt.slice(0, 10) === data.endAt.slice(0, 10)) {
     return `${startDate}（終日）`;
   }
-  return `${startDate}〜${endDate}（終日）`;
+  const time = data.dailyStartTime ? `各日${data.dailyStartTime}開始` : "終日";
+  return `${startDate}〜${endDate}（${time}）`;
 }
 
 export function sortByNewest<T extends { data: { publishedAt: string } }>(
